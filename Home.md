@@ -1,5 +1,5 @@
 # Bundl Wiki
 
 * [API Documentation](API-Documentation)
-* [Popular Extensions](Popular-Extensions)
+* [Popular Plugins](Popular-Plugins)
 * [Examples](Examples)
