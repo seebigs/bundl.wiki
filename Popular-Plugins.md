@@ -8,6 +8,7 @@ Name|Description
 ## Output
 Name|Description
 :---|:---
+[bundl-copy](https://github.com/seebigs/bundl-copy)|Copy matched src files into another directory.
 [bundl-rename](https://github.com/seebigs/bundl-rename)|Rename destination paths on resources.
 [bundl-sourcemap](https://github.com/seebigs/bundl-sourcemap)|Generate sourcemaps for your bundles.
 [bundl-write](https://github.com/seebigs/bundl-write)|Write bundles to disk.
