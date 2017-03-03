@@ -17,7 +17,7 @@ bundl('entry.js')
 
 ## Production-ready (shippable) code
 
-Use the [bundl-minify]() plugin to shrink your code and the `obscure` flag to reduce the size and readability of your module paths.
+Use the [bundl-minify](https://github.com/seebigs/bundl-minify) plugin to shrink your code and the `obscure` flag to reduce the size and readability of your module paths.
 
 ```js
 var bundl = require('bundl');
@@ -51,4 +51,41 @@ bundl({ 'entry.js': ['src/one.js', 'src/two.js', 'src/three.js'] })
 
 # Server-Side Operations
 
-...
+## Copy files over to another directory
+
+You can do this without Bundl, but if you want the convenience, use [bundl-copy](https://github.com/seebigs/bundl-copy)
+
+```js
+var bundl = require('bundl');
+var copy = require('bundl-copy');
+
+var options = {
+    dest: 'dist/public',
+    flatten: true
+};
+
+bundl(targets)
+    .then(copy(options))
+    .all();
+```
+
+## Lint your code
+
+Let ESLint help you keep your code tidy. Use the [bundl-eslint](https://github.com/seebigs/bundl-eslint) plugin.
+
+```js
+var bundl = require('bundl');
+var eslint = require('bundl-eslint');
+
+bundl.task('lint', function () {
+    var options = {
+        rules: {
+            "no-unused-vars": 0
+        }
+    };
+
+    return bundl('src/javascripts/*')
+        .then(eslint(options))
+        .all();
+});
+```
