@@ -1,5 +1,41 @@
 # Targets
 
+*Let's talk about how to gather files into the bundle pipeline...*
+
+## Object map
+Specify the names of your bundles and the src files to be contained within each. This is the most powerful (and preferred) way to set your targets. Each bundle can contain files, arrays, globs, or direct contents. This object map follows the pattern `bundleName: source`
+```js
+var b = bundl({
+   'bundle_one.js': 'one.js',
+   'bundle_dir.js': 'appDir',
+   'bundle_odd.js': ['one.js', 'three.js'],
+   'bundle_glob.js': ['*.js'],
+   'bundle_direct.js': { contents: 'foo' }
+});
+
+b.getResources();
+// {
+//    'bundle_one.js': {
+//       src: ['one.js']
+//    },
+//    'bundle_dir.js': {
+//       src: ['one.js', 'two.js', 'three.js']
+//    },
+//    'bundle_odd.js': {
+//       src: ['one.js', 'three.js']
+//    },
+//    'bundle_glob.js': {
+//       src: ['one.js', 'two.js', 'three.js']
+//    },
+//    'bundle_direct.js': {
+//       src: []
+//    },
+// }
+
+b.getSrcFiles();
+// ['one.js', 'two.js', 'three.js']
+```
+
 ## One file
 Matches just the file provided. This src file will be output into a bundle of the same name if written.
 ```js
@@ -19,7 +55,7 @@ b.getSrcFiles();
 ## One directory
 Matches each file within the provided directory. Each file will be output into a bundle of the same name if written.
 ```js
-var b = bundl('src');
+var b = bundl('appDir');
 
 b.getResources();
 // {
@@ -90,38 +126,4 @@ b.getResources();
 
 b.getSrcFiles();
 // ['one.js', 'two.js', 'three.js', 'a.css', 'b.css']
-```
-
-## Object map
-Specify the names of your bundles and the src files to be contained within each. This is the most powerful (and preferred) way to set your targets. Each bundle can contain files, arrays, globs, or direct contents.
-```js
-var b = bundl({
-   'bundle_one.js': 'one.js',
-   'bundle_dir.js': 'src',
-   'bundle_odd.js': ['one.js', 'three.js'],
-   'bundle_glob.js': ['*.js'],
-   'bundle_direct.js': { contents: 'foo' }
-});
-
-b.getResources();
-// {
-//    'bundle_one.js': {
-//       src: ['one.js']
-//    },
-//    'bundle_dir.js': {
-//       src: ['one.js', 'two.js', 'three.js']
-//    },
-//    'bundle_odd.js': {
-//       src: ['one.js', 'three.js']
-//    },
-//    'bundle_glob.js': {
-//       src: ['one.js', 'two.js', 'three.js']
-//    },
-//    'bundle_direct.js': {
-//       src: []
-//    },
-// }
-
-b.getSrcFiles();
-// ['one.js', 'two.js', 'three.js']
 ```
