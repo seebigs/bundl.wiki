@@ -1,129 +1,52 @@
-# Targets
+- [Table of Contents]()
 
-*Let's talk about how to gather files into the bundle pipeline...*
-
-## Object map
-Specify the names of your bundles and the src files to be contained within each. This is the most powerful (and preferred) way to set your targets. Each bundle can contain files, arrays, globs, or direct contents. This object map follows the pattern `bundleName: source`
-```js
-var b = bundl({
-   'bundle_one.js': 'one.js',
-   'bundle_dir.js': 'appDir',
-   'bundle_odd.js': ['one.js', 'three.js'],
-   'bundle_glob.js': ['*.js'],
-   'bundle_direct.js': { contents: 'foo' }
-});
-
-b.getResources();
-// {
-//    'bundle_one.js': {
-//       src: ['one.js']
-//    },
-//    'bundle_dir.js': {
-//       src: ['one.js', 'two.js', 'three.js']
-//    },
-//    'bundle_odd.js': {
-//       src: ['one.js', 'three.js']
-//    },
-//    'bundle_glob.js': {
-//       src: ['one.js', 'two.js', 'three.js']
-//    },
-//    'bundle_direct.js': {
-//       src: []
-//    },
-// }
-
-b.getSrcFiles();
-// ['one.js', 'two.js', 'three.js']
+---
+# Install
+```
+$ npm install bundl --save-dev
 ```
 
-## One file
-Matches just the file provided. This src file will be output into a bundle of the same name if written.
-```js
-var b = bundl('one.js');
+---
+# Bundl
 
-b.getResources();
-// {
-//    'one.js': {
-//       src: ['one.js']
-//    }
-// }
+## args
+## load
+## run
+## task
+## shell
 
-b.getSrcFiles();
-// ['one.js']
-```
+---
+# Adding Resources
 
-## One directory
-Matches each file within the provided directory. Each file will be output into a bundle of the same name if written.
-```js
-var b = bundl('appDir');
+Learn more about how to match specific targets on our [Targets](https://github.com/seebigs/bundl/wiki/Targets) page
 
-b.getResources();
-// {
-//    'one.js': {
-//       src: ['one.js']
-//    },
-//    'two.js': {
-//       src: ['two.js']
-//    },
-//   'three.js': {
-//       src: ['three.js']
-//    }
-// }
+## [new instance]
+## add
+## merge
 
-b.getSrcFiles();
-// ['one.js', 'two.js', 'three.js']
-```
+---
+# Iterating Bundles
 
-## Array of files
-Matches only the files provided. Each file will be output into a bundle of the same name if written.
-```js
-var b = bundl(['one.js', 'three.js']);
+## one
+## all
+## forEach
 
-b.getResources();
-// {
-//    'one.js': {
-//       src: ['one.js']
-//    },
-//    'three.js': {
-//       src: ['three.js']
-//    }
-// }
+---
+# Accessing Resources
 
-b.getSrcFiles();
-// ['one.js', 'three.js']
-```
+## getChangeMap
+## getResources
+## getSrcFiles
+## mapChanges
+## shouldRebuild
 
-## One glob
-Matches multiple files based on [glob patterns](https://github.com/isaacs/node-glob). Useful for server-side operations. Does not output well as a bundle!
-```js
-var b = bundl('*.js');
+---
+# Utils
 
-b.getResources();
-// {
-//    '*.js': {
-//       src: ['one.js', 'two.js', 'three.js']
-//    }
-// }
+## log
+## webserver
 
-b.getSrcFiles();
-// ['one.js', 'two.js', 'three.js']
-```
+---
+# Options
 
-## Array of globs
-Matches multiple files based on [glob patterns](https://github.com/isaacs/node-glob). Useful for server-side operations. Does not output well as bundles!
-```js
-var b = bundl(['*.js', '*.css']);
 
-b.getResources();
-// {
-//    '*.js': {
-//       src: ['one.js', 'two.js', 'three.js']
-//    },
-//    '*.css': {
-//       src: ['a.css', 'b.css']
-//    }
-// }
-
-b.getSrcFiles();
-// ['one.js', 'two.js', 'three.js', 'a.css', 'b.css']
-```
