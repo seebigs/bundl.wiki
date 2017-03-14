@@ -1,3 +1,37 @@
+- [Live Developing](#live-developing)
+   - [Start a Local Webserver](#start-a-local-webserver)
+- [Bundles for Browsers](#bundles-for-browsers)
+   - [Entry files](#entry-files)
+   - [Production-ready (shippable) code](#production-ready-shippable-code)
+   - [Concat src files into one large library](#concat-src-files-into-one-large-library)
+- [Server-Side Operations](#server-side-operations)
+   - [Copy files over to another directory](#copy-files-over-to-another-directory)
+   - [Lint your code](#lint-your-code)
+
+---
+# Live Developing
+
+## Start a Local Webserver
+
+Preview your new code in two simple steps. (1) Save a change to any source file in your editor. (2) Refresh your page in your browser. Each bundle automatically rebuilds (only if it has changed).
+
+Create *server.js*
+```js
+var bundl = require('bundl');
+
+bundl('./src', { outputDir: './dist' }).webserver({
+    rootPath: './dist',
+    watch: './src',
+    port: '5555'
+});
+```
+Run the following
+```
+$ node server.js
+```
+Visit http://localhost:5555/
+
+---
 # Bundles for Browsers
 
 ## Entry files
@@ -49,6 +83,7 @@ bundl({ 'entry.js': ['src/one.js', 'src/two.js', 'src/three.js'] })
     .all();
 ```
 
+---
 # Server-Side Operations
 
 ## Copy files over to another directory
@@ -59,13 +94,13 @@ You can do this without Bundl, but if you want the convenience, use [bundl-copy]
 var bundl = require('bundl');
 var copy = require('bundl-copy');
 
-var options = {
+var copyOptions = {
     dest: 'dist/public',
     flatten: true
 };
 
 bundl(targets)
-    .then(copy(options))
+    .then(copy(copyOptions))
     .all();
 ```
 
