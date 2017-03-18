@@ -16,10 +16,10 @@
   - [go](#)
   - [forEach](#)
 - [Working with Resources](#)
-  - [getChangeMap](#)
+  - [getDependencyMap](#)
   - [getResources](#)
   - [getSrcFiles](#)
-  - [mapChanges](#)
+  - [mapDependency](#)
 - [Utils](#)
   - [log](#)
   - [webserver](#)
@@ -183,15 +183,15 @@ b.forEach(function (filename) {
 ---
 # Working with Resources
 
-## getChangeMap
+## getDependencyMap
 Get a map of source files to a list of bundles that use them.
 ```js
-b.getChangeMap();
+b.getDependencyMap();
 // { 'src_one.js': { 'bundle_one.js': true, 'bundle_two.js': true }, 'src_two.js': {'bundle_two.js': true } }
 ```
 Or, get the map for a specific source file.
 ```js
-b.getChangeMap('src_one.js');
+b.getDependencyMap('src_one.js');
 // { 'bundle_one.js': true, 'bundle_two.js': true }
 ```
 
@@ -209,10 +209,10 @@ b.getSrcFiles();
 // [ 'src_one.js', 'src_two.js' ]
 ```
 
-## mapChanges
-Add a mapping between a source file and a bundle that uses it.
+## mapDependency
+Add a mapping to indicate that a bundle depends on a given source file.
 ```js
-b.mapChanges('/full/path/src_three.js', 'bundle_one.js');
+b.mapDependency('bundle_one.js', '/full/path/src_three.js');
 ```
 
 ---
@@ -240,6 +240,71 @@ bundl.log.section('New Section');
 ```
 
 ## webserver
+Start a local webserver to automatically run your bundl pipeline as files change. See [express](https://expressjs.com/) for more details.
+```js
+var bundl = require('bundl');
+
+bundl(targets).webserver(serverOptions);
+```
+
+### log
+Controls how messages are logged into the console as urls are requested. See [morgan](https://github.com/expressjs/morgan) for more details.
+```js
+var serverOptions = {
+    log: false
+};
+// diables logging
+```
+```js
+var serverOptions = {
+    log: {
+        format: ':method :url :status :response-time ms - :res[content-length]',
+        options: {}
+    }
+};
+// the default logging format
+```
+
+### port
+Specify the port where the server should listen.
+```js
+var serverOptions = {
+    port: 5555
+};
+// http://localhost:5555/
+```
+
+### rebuild
+Should bundled resources be rebuilt when requested? Default behavior is to rebuild only when dependencies have changed since the last build. Other options are `always` and `never`.
+```js
+var serverOptions = {
+    rebuild: 'never'
+};
+```
+
+### root
+Specify the root directory to serve files from.
+```js
+var serverOptions = {
+    root: '../dist'
+};
+```
+
+### serveIndex
+Should the server show a list of directory contents when browsing urls?
+```js
+var serverOptions = {
+    serveIndex: false
+};
+```
+
+### watch
+Specify the path to watch for changes to dependencies.
+```js
+var serverOptions = {
+    watch: './src/javascripts'
+};
+```
 
 ---
 # Options
