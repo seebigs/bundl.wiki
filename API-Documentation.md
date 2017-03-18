@@ -36,7 +36,7 @@
     - [port](#port)
     - [rebuild](#rebuild)
     - [root](#root)
-    - [serveIndex](#serveIndex)
+    - [serveIndex](#serveindex)
     - [watch](#watch)
 
 ---
