@@ -192,10 +192,35 @@ b.forEach(function (filename) {
 
 ---
 # Options
+When creating a new bundl collection, you can pass some options...
 
 ## clean
-## srcDir
+Should the destination directories be emptied before running the bundl pipeline? Default is `false`.
+```js
+clean: true
+```
+## concat (.glue)
+Options for concatenating multiple files together. Default glue is `\n`.
+```js
+concat: {
+    glue: ','
+}
+```
+## outputDir
+Specify the destination directory for your bundles. Default is `process.cwd() + '/bundled'`.
+```js
+outputDir: '../dist'
+```
 ## quiet
+Prevent some log messages from showing. Default is `false`.
+```js
+quiet: true
+```
+## srcDir
+Specify the source directory for your targets. Default is `process.cwd()`.
+```js
+srcDir: './src/javascripts'
+```
 
 ---
 # Working with Resources
