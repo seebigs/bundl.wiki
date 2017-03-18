@@ -5,12 +5,6 @@
   - [run](#run)
   - [task](#task)
   - [shell](#shell)
-- [Options](#options)
-  - [clean](#clean)
-  - [concat](#concat)
-  - [outputDir](#outputdir)
-  - [quiet](#quiet)
-  - [srcDir](#srcdir)
 - [Adding Targets](#adding-targets)
   - [bundl(...)](#bundl)
   - [add](#add)
@@ -21,6 +15,12 @@
 - [Running a Pipeline](#running-a-pipeline)
   - [go](#go)
   - [forEach](#foreach)
+- [Bundl Options](#bundl-options)
+  - [clean](#clean)
+  - [concat](#concat)
+  - [outputDir](#outputdir)
+  - [quiet](#quiet)
+  - [srcDir](#srcdir)
 - [Working with Resources](#working-with-resources)
   - [getDependencyMap](#getdependencymap)
   - [getResources](#getresources)
@@ -196,7 +196,7 @@ b.forEach(function (filename) {
 ```
 
 ---
-# Options
+# Bundl Options
 When creating a new bundl collection, you can pass some options...
 ```js
 var bundl = require('bundl');
