@@ -5,6 +5,7 @@
   - [run](#run)
   - [task](#task)
   - [shell](#shell)
+- [Options](#options)
 - [Adding Targets](#adding-targets)
   - [bundl(...)](#bundl)
   - [add](#add)
@@ -22,7 +23,16 @@
   - [mapDependency](#mapdependency)
 - [Utils](#utils)
   - [log](#log)
+    - [error](#error)
+    - [warn](#warn)
+    - [section](#section)
   - [webserver](#webserver)
+    - [log](#log-1)
+    - [port](#port)
+    - [rebuild](#rebuild)
+    - [root](#root)
+    - [serveIndex](#serveIndex)
+    - [watch](#watch)
 
 ---
 # Installing
@@ -181,6 +191,13 @@ b.forEach(function (filename) {
 ```
 
 ---
+# Options
+
+## clean
+## srcDir
+## quiet
+
+---
 # Working with Resources
 
 ## getDependencyMap
@@ -305,8 +322,3 @@ var serverOptions = {
     watch: './src/javascripts'
 };
 ```
-
----
-# Options
-
-
