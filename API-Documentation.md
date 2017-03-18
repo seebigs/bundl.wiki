@@ -6,6 +6,11 @@
   - [task](#task)
   - [shell](#shell)
 - [Options](#options)
+  - [clean](#clean)
+  - [concat](#concat)
+  - [outputDir](#outputdir)
+  - [quiet](#quiet)
+  - [srcDir](#srcdir)
 - [Adding Targets](#adding-targets)
   - [bundl(...)](#bundl)
   - [add](#add)
@@ -193,13 +198,18 @@ b.forEach(function (filename) {
 ---
 # Options
 When creating a new bundl collection, you can pass some options...
+```js
+var bundl = require('bundl');
 
+var options = {...};
+bundl(targets, options);
+```
 ## clean
 Should the destination directories be emptied before running the bundl pipeline? Default is `false`.
 ```js
 clean: true
 ```
-## concat (.glue)
+## concat
 Options for concatenating multiple files together. Default glue is `\n`.
 ```js
 concat: {
