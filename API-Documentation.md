@@ -9,11 +9,13 @@
   - [bundl(...)](#)
   - [add](#)
   - [merge](#)
-- [Iterating Resources](#)
-  - [one](#)
-  - [all](#)
+- [Creating Pipelines](#)
+  - [then](#)
+  - [thenif](#)
+- [Running a Pipeline](#)
+  - [go](#)
   - [forEach](#)
-- [Accessing Resources](#)
+- [Working with Resources](#)
   - [getChangeMap](#)
   - [getResources](#)
   - [getSrcFiles](#)
@@ -83,9 +85,10 @@ bundl.shell('ls', ['-l']);
 
 ---
 # Adding Targets
+Learn more about how to match specific targets on our [Targets](https://github.com/seebigs/bundl/wiki/Targets) page.
 
 ## bundl(...)
-Create a new collection of resources by passing targets. Learn more about how to match specific targets on our [Targets](https://github.com/seebigs/bundl/wiki/Targets) page.
+Pass targets directly when creating a new bundl pipeline.
 ```js
 var bundl = require('bundl');
 
@@ -112,14 +115,74 @@ var all = one.merge(two);
 ```
 
 ---
-# Iterating Resources
+# Creating Pipelines
 
-## one
-## all
-## forEach
+Create a new pipeline by passing targets and specifying a chain of operations to be performed on the matched resources.
+```js
+var bundl = require('bundl');
+
+var b = bundl(targets)
+    .then(stepOne)
+    .then(stepTwo)
+    .thenif(isDev, stepThree)
+    .then(done);
+```
+
+## then
+Add an operation into your bundl chain. Takes a Plugin Object. Use our [Easy to use Plugins](https://github.com/seebigs/bundl/wiki/Popular-Plugins) or if you feel ambitious you can always [write your own](https://github.com/seebigs/bundl/wiki/Writing-Your-Own-Plugin)! For convenience, `then` is chainable.
+```js
+b.then(somePlugin()).then(nextPlugin());
+```
+
+## thenif
+Add a conditional operation into your bundl chain. Works just like [then](#then) but with a condition check.
+```js
+b.thenif(isDev, someDevPlugin()).thenif(isTrue, truthyPlugin(), falseyPlugin());
+```
 
 ---
-# Accessing Resources
+# Running a Pipeline
+
+## go
+```js
+var bundl = require('bundl');
+
+var b = bundl(['one.js', 'two.js'])
+    .then(printFileName)
+    .then(printValue)
+    .then(done);
+```
+By default, `go` runs the full pipeline for ALL of the matched targets. Callbacks are optional.
+```js
+b.go(afterAll, afterEach);
+// one.js
+// 1
+// afterEach()
+// two.js
+// 2
+// afterEach()
+// afterAll()
+```
+When the first argument is the name of a specific bundle, `go` runs the full pipeline for just ONE of the matched targets. Callbacks are optional.
+```js
+b.go('two.js', callback);
+// two.js
+// 2
+// callback()
+```
+
+## forEach
+A convenient way to iterate over each source file in [getSrcFiles](#getsrcfiles)
+```js
+b.forEach(function (filename) {
+    console.log(filename);
+});
+// one.js
+// two.js
+```
+
+---
+# Working with Resources
 
 ## getChangeMap
 ## getResources
