@@ -1,3 +1,4 @@
+- [Install](#install)
 - [Root Methods](#root-methods)
   - [args](#args)
   - [load](#load)
@@ -8,7 +9,7 @@
   - [bundl(...)](#)
   - [add](#)
   - [merge](#)
-- [Iterating](#)
+- [Iterating Resources](#)
   - [one](#)
   - [all](#)
   - [forEach](#)
@@ -81,16 +82,37 @@ bundl.shell('ls', ['-l']);
 ```
 
 ---
-# Adding Resources
-
-Learn more about how to match specific targets on our [Targets](https://github.com/seebigs/bundl/wiki/Targets) page
+# Adding Targets
 
 ## bundl(...)
+Create a new collection of resources by passing targets. Learn more about how to match specific targets on our [Targets](https://github.com/seebigs/bundl/wiki/Targets) page.
+```js
+var bundl = require('bundl');
+
+var b = bundl(targets);
+```
+
 ## add
+Add more targets to an existing collection.
+```js
+var bundl = require('bundl');
+
+var b = bundl(targets);
+b.add(moreTargets);
+```
+
 ## merge
+Combine two bundl collections.
+```js
+var bundl = require('bundl');
+
+var one = bundl(firstTargets);
+var two = bundl(secondTargets);
+var all = one.merge(two);
+```
 
 ---
-# Iterating Bundles
+# Iterating Resources
 
 ## one
 ## all
