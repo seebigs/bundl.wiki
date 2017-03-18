@@ -20,7 +20,6 @@
   - [getResources](#)
   - [getSrcFiles](#)
   - [mapChanges](#)
-  - [shouldRebuild](#)
 - [Utils](#)
   - [log](#)
   - [webserver](#)
@@ -185,15 +184,61 @@ b.forEach(function (filename) {
 # Working with Resources
 
 ## getChangeMap
+Get a map of source files to a list of bundles that use them.
+```js
+b.getChangeMap();
+// { 'src_one.js': { 'bundle_one.js': true, 'bundle_two.js': true }, 'src_two.js': {'bundle_two.js': true } }
+```
+Or, get the map for a specific source file.
+```js
+b.getChangeMap('src_one.js');
+// { 'bundle_one.js': true, 'bundle_two.js': true }
+```
+
 ## getResources
+Get the full collection of matched resources.
+```js
+b.getResources();
+// { 'bundle_one.js': { name, dest, options, src, chain, contents, sourcemaps, changed }, 'bundle_two.js': ... }
+```
+
 ## getSrcFiles
+Get an Array of all matched source files.
+```js
+b.getSrcFiles();
+// [ 'src_one.js', 'src_two.js' ]
+```
+
 ## mapChanges
-## shouldRebuild
+Add a mapping between a source file and a bundle that uses it.
+```js
+b.mapChanges('/full/path/src_three.js', 'bundle_one.js');
+```
 
 ---
 # Utils
 
 ## log
+Print formatted messages to the console.
+```js
+bundl.log('message');
+```
+### error
+Print an error message.
+```js
+bundl.log.error('Oops, this is an error');
+```
+### warn
+Print a warning message.
+```js
+bundl.log.warn('Not a good idea');
+```
+### section
+Print a message that stands out as a new section.
+```js
+bundl.log.section('New Section');
+```
+
 ## webserver
 
 ---
