@@ -1,14 +1,24 @@
+When you make a change to one source file, you shouldn't have to switch back to command line to run a command before you can see your changes live in a browser. You also shouldn't need to wait for **every** bundle to rebuild if you only want to see one or two of them. Use Bundl's dev server instead...
+
 **Start a local webserver to automatically run your bundl pipeline as files change.**
 
 ```js
 var bundl = require('bundl');
+var pack = require('bundl-pack');
+var write = require('bundl-write');
 
-var myBundl = bundl('./src', { outputDir: './dist' });
+var myBundl = bundl('./src', { outputDir: './dist' })
+    .then(pack())
+    .then(write());
 
 myBundl.webserver({
     // see options below
 });
 ```
+
+HTTP Requests for a bundled resource will check to see if any of the source files within this bundle have changed since last request. If so, the webserver will rebuild the requested bundle before sending it back to the browser.
+
+*NOTE: this is intended for rapid development, not as a production-ready webserver*
 
 # Options
 
