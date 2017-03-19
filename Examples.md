@@ -1,5 +1,5 @@
 - [Live Developing](#live-developing)
-   - [Start a Local Webserver](#start-a-local-webserver)
+   - [Start a Bundl Webserver](#start-a-bundl-webserver)
 - [Bundles for Browsers](#bundles-for-browsers)
    - [Entry files](#entry-files)
    - [Production-ready (shippable) code](#production-ready-shippable-code)
@@ -11,7 +11,7 @@
 ---
 # Live Developing
 
-## Start a Local Webserver
+## Start a Bundl Webserver
 
 Preview your new code in two simple steps. (1) Save a change to any source file in your editor. (2) Refresh your page in your browser. Each bundle automatically rebuilds (only if it has changed).
 
