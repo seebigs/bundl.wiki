@@ -25,11 +25,11 @@ bundl('./src', { outputDir: './dist' }).webserver({
     port: '5555'
 });
 ```
-Run the following
+Run the following then visit http://localhost:5555/
 ```
 $ node server.js
 ```
-Visit http://localhost:5555/
+Learn more about how to [configure your webserver](https://github.com/seebigs/bundl/wiki/Webserver).
 
 ---
 # Bundles for Browsers
