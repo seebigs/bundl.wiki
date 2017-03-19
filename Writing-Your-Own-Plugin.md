@@ -123,5 +123,79 @@ bundl(targets)
 # Putting It All Together
 
 ```js
+var bundl = require('bundl');
 
+var targets = {
+    'bundle_one.js': ['src01.js', 'src02.js'],
+    'bundle_two.js': 'src03.js'
+};
+
+function firstPlugin (options) {
+    var defaults = {
+        doit: false
+    };
+    
+    options = Object.assign(defaults, options);
+
+    function one (contents, resource, done) {
+        setTimeout(function () {
+            if (options.doit) {
+                console.log('firstPlugin ' + resource.name);
+            }
+            done(contents);
+        }, 200);
+    }
+    
+    return {
+        one: one
+    };
+}
+
+function secondPlugin (options) {
+
+    function all (resources, srcFiles, done) {
+        var msg = 'secondPlugin-all';
+        srcFiles.forEach(function (src) {
+            msg += ' ' + src;
+        });
+        console.log(msg);
+        done();
+    }
+
+    return {
+        all: all
+    };
+}
+
+function thirdPlugin (options) {
+
+    function one (contents, resource) {
+        console.log('thirdPlugin ' + resource.name);
+        return contents;
+    }
+
+    function all (resources, srcFiles, done) {
+        console.log('thirdPlugin-all');
+        done();
+    }
+
+    return {
+        one: one,
+        all: all
+    };
+}
+
+
+bundl(targets)
+    .then(firstPlugin({ doit: true }))
+    .then(secondPlugin())
+    .then(thirdPlugin());
+    .go();
+
+// firstPlugin bundle_one.js
+// firstPlugin bundle_two.js
+// thirdPlugin bundle_one.js
+// thirdPlugin bundle_two.js
+// secondPlugin-all src01.js src02.js src03.js
+// thirdPlugin-all
 ```
