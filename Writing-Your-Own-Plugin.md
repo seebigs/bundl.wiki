@@ -1,3 +1,7 @@
+# What is a Plugin?
+
+Plugins can be used as part of a Bundl pipeline to modify the contents of a resource, edit sourcemaps, perform operations on source files, and so much more.
+
 Plugins are added to the Bundl pipeline using [.then( )](https://github.com/seebigs/bundl/wiki/API-Documentation#then).
 
 Plugins are later executed in the order that they have been added when the pipeline is triggered by [.go( )](https://github.com/seebigs/bundl/wiki/API-Documentation#go).
@@ -21,11 +25,14 @@ b.go();
 // two.js -> thirdPlugin
 ```
 
-A plugin is an Object that can have any of the following methods:
+A plugin is an Object with the following methods:
 ```js
 {
-    one: function () { ... }, // invoked once per resource
-    all: function () { ... }  // invoked only one time and passed a collection of all targeted resources
+    // invoked once per resource
+    one: function (contents, resource, done) { ... },
+
+    // invoked only one time and passed a collection of all targeted resources
+    all: function (resources, srcFiles, done) { ... }
 }
 ```
 
@@ -80,25 +87,41 @@ Arguments:
     }
 }
 ```
+*NOTE: `all` methods execute in the order that they have been added to the pipeline, but after all `one` methods have completed.*
 
 ---
+# Setting Plugin Options
 
-Putting it all together
+A common pattern used by plugins is to offer a constructor function. This allows the end user to pass closured options into the plugin and have them available when the plugin is finally invoked.
+
 ```js
-var bundl = require('bundl');
+function myPlugin (options) {
+    var defaults = {
+        setting: true
+    };
+    
+    options = Object.assign(defaults, options);
 
-var targets = ['one.js', 'two.js'];
+    function one (contents) {
+        if (options.setting) {
+            return contents + 'yes';
+        } else {
+            return contents + 'no';
+        }
+    }
+    
+    return {
+        one: one
+    };
+}
 
-var b = bundl(targets)
-    .then(firstPlugin)
-    .then(secondPlugin)
-    .then(thirdPlugin);
+bundl(targets)
+    .then(myPlugin({ setting: false }));
+```
 
-b.go();
-// one.js -> firstPlugin
-// two.js -> firstPlugin
-// one.js -> secondPlugin
-// two.js -> secondPlugin
-// one.js -> thirdPlugin
-// two.js -> thirdPlugin
+---
+# Putting It All Together
+
+```js
+
 ```
