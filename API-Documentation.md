@@ -26,18 +26,12 @@
   - [getResources](#getresources)
   - [getSrcFiles](#getsrcfiles)
   - [mapDependency](#mapdependency)
+- [Webserver](#webserver)
 - [Utils](#utils)
   - [log](#log)
     - [error](#error)
     - [warn](#warn)
     - [section](#section)
-  - [webserver](#webserver)
-    - [log](#log-1)
-    - [port](#port)
-    - [rebuild](#rebuild)
-    - [root](#root)
-    - [serveIndex](#serveindex)
-    - [watch](#watch)
 
 ---
 # Installing
@@ -268,6 +262,11 @@ b.mapDependency('bundle_one.js', '/full/path/src_three.js');
 ```
 
 ---
+# Webserver
+
+See our full page on how to use the [Bundl Webserver](https://github.com/seebigs/bundl/wiki/Webserver)
+
+---
 # Utils
 
 ## log
@@ -289,71 +288,4 @@ bundl.log.warn('Not a good idea');
 Print a message that stands out as a new section.
 ```js
 bundl.log.section('New Section');
-```
-
-## webserver
-Start a local webserver to automatically run your bundl pipeline as files change. See [express](https://expressjs.com/) for more details.
-```js
-var bundl = require('bundl');
-
-bundl(targets).webserver(serverOptions);
-```
-
-### log
-Controls how messages are logged into the console as urls are requested. See [morgan](https://github.com/expressjs/morgan) for more details.
-```js
-var serverOptions = {
-    log: false
-};
-// diables logging
-```
-```js
-var serverOptions = {
-    log: {
-        format: ':method :url :status :response-time ms - :res[content-length]',
-        options: {}
-    }
-};
-// the default logging format
-```
-
-### port
-Specify the port where the server should listen.
-```js
-var serverOptions = {
-    port: 5555
-};
-// http://localhost:5555/
-```
-
-### rebuild
-Should bundled resources be rebuilt when requested? Default behavior is to rebuild only when dependencies have changed since the last build. Other options are `always` and `never`.
-```js
-var serverOptions = {
-    rebuild: 'never'
-};
-```
-
-### root
-Specify the root directory to serve files from.
-```js
-var serverOptions = {
-    root: '../dist'
-};
-```
-
-### serveIndex
-Should the server show a list of directory contents when browsing urls?
-```js
-var serverOptions = {
-    serveIndex: false
-};
-```
-
-### watch
-Specify the path to watch for changes to dependencies.
-```js
-var serverOptions = {
-    watch: './src/javascripts'
-};
 ```
